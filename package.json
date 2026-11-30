@@ -1,0 +1,16 @@
+{
+  "name": "page-brothers-rendering-recreation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pixel-faithful multi-page recreation of Page Brothers Rendering (8 core routes)",
+  "scripts": {
+    "dev": "node scripts/server.mjs",
+    "start": "node scripts/server.mjs",
+    "build": "node scripts/build.mjs",
+    "og": "node scripts/generate-og-preview.mjs",
+    "preview": "PORT=4173 node scripts/server.mjs --dist"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.18.1"
+  }
+}
