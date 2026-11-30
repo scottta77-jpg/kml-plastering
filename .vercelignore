@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+public/wp-content/uploads/2023
+public/wp-content/uploads/2024
+public/wp-content/uploads/2025
+public/wp-content/uploads/2026
+
