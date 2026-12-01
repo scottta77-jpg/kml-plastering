@@ -8,8 +8,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const TEMPLATE_PATH = path.join(__dirname, "og-template.html");
 const SOURCE_DIR =
-  process.env.ST_RICH_LINK_DIR ||
-  "/Users/boyka777/Documents/AI AGENCY/FREE CLIENTS/S.T plastering/ST rich link";
+  process.env.KML_RICH_LINK_DIR ||
+  "/Users/boyka777/Documents/AI AGENCY/FREE CLIENTS/KML PLASTERING/KML rich link preview";
 const OUTPUT_DIR = path.join(ROOT, "public", "assets");
 const OUTPUT_FILE = path.join(OUTPUT_DIR, "og-preview.png");
 
@@ -39,11 +39,13 @@ function resolveExecutablePath() {
 }
 
 async function main() {
+  const imageUrls = {};
   for (const n of [1, 2, 3, 4, 5]) {
     const filePath = path.join(SOURCE_DIR, `${n}.png`);
     if (!fs.existsSync(filePath)) {
       throw new Error(`Missing source image: ${filePath}`);
     }
+    imageUrls[`img-${n}`] = pathToFileURL(filePath).href;
   }
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -64,7 +66,11 @@ async function main() {
 
     await page.goto(pathToFileURL(TEMPLATE_PATH).href, { waitUntil: "networkidle0" });
 
-    await page.evaluate(async () => {
+    await page.evaluate(async (urls) => {
+      for (const [id, href] of Object.entries(urls)) {
+        const el = document.getElementById(id);
+        if (el && el.src !== href) el.src = href;
+      }
       const imgs = Array.from(document.querySelectorAll("img"));
       await Promise.all(
         imgs.map((img) =>
@@ -76,12 +82,13 @@ async function main() {
               })
         )
       );
-    });
+    }, imageUrls);
 
     await page.screenshot({
       path: OUTPUT_FILE,
       type: "png",
-      clip: { x: 0, y: 0, width: 1200, height: 630 }
+      clip: { x: 0, y: 0, width: 1200, height: 630 },
+      captureBeyondViewport: false
     });
 
     const stats = fs.statSync(OUTPUT_FILE);

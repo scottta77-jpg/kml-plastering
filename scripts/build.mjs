@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(__dirname, "..", "public");
 const DIST = path.resolve(__dirname, "..", "dist");
+const PROD_ORIGIN = "https://kmlplastering.co.uk";
+const VERCEL_ORIGIN = "https://kmlplastering.vercel.app";
 
 if (fs.existsSync(DIST)) {
   fs.rmSync(DIST, { recursive: true, force: true });
@@ -28,8 +30,10 @@ let checkedRefs = 0;
 function verifyLocalAsset(rawUrl, sourcePage) {
   let clean = rawUrl.trim();
   if (!clean || clean.startsWith("data:")) return;
-  if (clean.startsWith("https://stplastering.vercel.app/")) {
-    clean = clean.slice("https://stplastering.vercel.app".length);
+  if (clean.startsWith(`${PROD_ORIGIN}/`)) {
+    clean = clean.slice(PROD_ORIGIN.length);
+  } else if (clean.startsWith(`${VERCEL_ORIGIN}/`)) {
+    clean = clean.slice(VERCEL_ORIGIN.length);
   }
   if (!clean.startsWith("/")) return;
   clean = decodeURIComponent(clean.split("?")[0].split("#")[0]);

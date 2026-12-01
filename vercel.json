@@ -1,4 +1,5 @@
 {
+  "installCommand": "PUPPETEER_SKIP_DOWNLOAD=true npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
@@ -13,9 +14,44 @@
       "source": "/external-wall-insulation",
       "destination": "/dry-lining/",
       "permanent": true
+    },
+    {
+      "source": "/silicone-render/",
+      "destination": "/rendering/",
+      "permanent": true
+    },
+    {
+      "source": "/silicone-render",
+      "destination": "/rendering/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
     {
       "source": "/images/(.*)",
       "headers": [

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 276" width="240" height="276" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="shieldBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#25252d"/>
+      <stop offset="55%" stop-color="#1b1b22"/>
+      <stop offset="100%" stop-color="#14141a"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer #F1EF2E accent shield border -->
+  <path d="M120 6 L226 37 V130 C226 197 180 244 120 270 C60 244 14 197 14 130 V37 Z" fill="#F1EF2E"/>
+  <!-- Crisp white inner shield line + dark shield body -->
+  <path d="M120 17 L215 45 V129 C215 189 173 233 120 258 C67 233 25 189 25 129 V45 Z" fill="url(#shieldBody)" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Copy: QUALITY WORK / YOU CAN / TRUST -->
+  <text x="120" y="92" text-anchor="middle" fill="#ffffff" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="600" letter-spacing="0.8">QUALITY WORK</text>
+  <text x="120" y="126" text-anchor="middle" fill="#F1EF2E" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1">YOU CAN</text>
+  <text x="120" y="169" text-anchor="middle" fill="#ffffff" font-family="Poppins, 'Helvetica Neue', Arial, sans-serif" font-size="39" font-weight="800" letter-spacing="1.2">TRUST</text>
+  <!-- Decorative 5 solid #F1EF2E stars -->
+  <g transform="translate(56, 186)" fill="#F1EF2E">
+    <path transform="translate(0,0) scale(0.88)" d="M12 2.2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.1l-5.9 3.1 1.2-6.5L2.5 9.1l6.6-.9z"/>
+    <path transform="translate(26,0) scale(0.88)" d="M12 2.2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.1l-5.9 3.1 1.2-6.5L2.5 9.1l6.6-.9z"/>
+    <path transform="translate(52,0) scale(0.88)" d="M12 2.2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.1l-5.9 3.1 1.2-6.5L2.5 9.1l6.6-.9z"/>
+    <path transform="translate(78,0) scale(0.88)" d="M12 2.2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.1l-5.9 3.1 1.2-6.5L2.5 9.1l6.6-.9z"/>
+    <path transform="translate(104,0) scale(0.88)" d="M12 2.2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.1l-5.9 3.1 1.2-6.5L2.5 9.1l6.6-.9z"/>
+  </g>
+</svg>

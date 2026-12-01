@@ -1,8 +1,9 @@
 {
-  "name": "page-brothers-rendering-recreation",
+  "name": "kml-plastering-solutions",
   "version": "1.0.0",
   "private": true,
-  "description": "Pixel-faithful multi-page recreation of Page Brothers Rendering (8 core routes)",
+  "type": "module",
+  "description": "KML Plastering Solutions website — Colchester, Essex and Suffolk",
   "scripts": {
     "dev": "node scripts/server.mjs",
     "start": "node scripts/server.mjs",
